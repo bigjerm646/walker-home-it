@@ -46,6 +46,7 @@
         <a href="index.html">&larr; Walker Home IT</a>
         <h1>Privacy Policy</h1>
         <p>Effective Date: December 13, 2026</p>
+        <p>Last Updated: December 13, 2026</p>
 
         <div class="section">
             <h2>1. Overview</h2>
@@ -67,13 +68,36 @@
             <p>
                 Walker Home IT uses Google OAuth 2.0
                 and the Google Drive API through rclone
-                to access authorized Google Drive files.
+                to access Google Drive files.
             </p>
             <p>
-                The application requests the drive.file
-                permission scope to create, access,
-                retrieve, verify, and manage files
-                authorized for use by the application.
+                The application requests the full Google Drive
+                permission scope
+                (https://www.googleapis.com/auth/drive).
+                This permission allows the application to
+                view, create, modify, and delete Google
+                Drive files.
+            </p>
+            <p>
+                Full Google Drive access is requested to
+                maintain continuity with existing backup
+                directories and historical backup archives
+                created using a previous OAuth client.
+            </p>
+            <p>
+                The more limited drive.file permission
+                was tested but did not provide access to
+                the existing backup repository. Read-only
+                permissions are insufficient because
+                automated backup and retention operations
+                require file creation and deletion.
+            </p>
+            <p>
+                Although the requested permission allows
+                access to all Google Drive files, automated
+                backup and monitoring operations are
+                configured to target designated backup
+                directories.
             </p>
         </div>
 
@@ -84,10 +108,13 @@
             </p>
             <ul>
                 <li>Uploading encrypted system backups.</li>
+                <li>Listing backup files and directories.</li>
                 <li>Verifying backup availability and integrity.</li>
                 <li>Retrieving backups for disaster recovery.</li>
-                <li>Monitoring backup storage and retention.</li>
-                <li>Managing authorized backup files.</li>
+                <li>Monitoring backup storage utilization.</li>
+                <li>Managing daily and monthly backup retention.</li>
+                <li>Removing expired backup archives.</li>
+                <li>Maintaining access to historical backups.</li>
             </ul>
             <p>
                 Google user data is not used for advertising,
@@ -100,9 +127,15 @@
             <p>
                 System backup archives are encrypted locally
                 before being uploaded to Google Drive.
+                Backup encryption keys are maintained
+                separately from the encrypted archives.
+            </p>
+            <p>
                 Authentication credentials and access tokens
                 are stored in restricted local configuration
-                files.
+                files. Access to these credentials is limited
+                to the authorized administrator and processes
+                required to perform backup operations.
             </p>
             <p>
                 Reasonable technical safeguards are used
@@ -120,8 +153,13 @@
             </p>
             <p>
                 Data transfers to Google Drive are performed
-                solely to provide the authorized backup
-                and recovery functionality.
+                solely to provide authorized backup,
+                monitoring, verification, and recovery
+                functionality.
+            </p>
+            <p>
+                Google user data is not made publicly
+                available through the Walker Home IT website.
             </p>
         </div>
 
@@ -129,10 +167,18 @@
             <h2>6. Data Retention and Deletion</h2>
             <p>
                 Backup files are retained according to
-                administrator-configured retention policies.
-                Authorized files may be deleted through
-                Google Drive or the application's backup
-                management process.
+                administrator-configured daily and monthly
+                retention policies.
+            </p>
+            <p>
+                Expired backup archives may be automatically
+                deleted from designated backup directories
+                as part of routine retention management.
+            </p>
+            <p>
+                The administrator may also manually delete
+                backup files through Google Drive or the
+                application's backup management process.
             </p>
             <p>
                 Google account access may be revoked at
@@ -144,6 +190,13 @@
             <p>
                 Revoking access does not automatically
                 delete previously uploaded backup files.
+                These files may be managed or deleted
+                directly through Google Drive.
+            </p>
+            <p>
+                Locally stored OAuth credentials and access
+                tokens may be removed by the administrator
+                when the application is discontinued.
             </p>
         </div>
 
@@ -161,11 +214,28 @@
         </div>
 
         <div class="section">
-            <h2>8. Contact</h2>
+            <h2>8. Changes to This Privacy Policy</h2>
             <p>
-                Privacy questions and data deletion requests
-                may be directed to the application administrator
-                using the support contact listed on the
+                This privacy policy may be updated as
+                application functionality, Google API
+                permissions, or data handling practices
+                change.
+            </p>
+            <p>
+                The most recent version will be available
+                on the Walker Home IT website, with the
+                last updated date displayed at the top
+                of this page.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>9. Contact</h2>
+            <p>
+                Privacy questions, data access inquiries,
+                and data deletion requests may be directed
+                to the application administrator using
+                the support contact listed on the
                 Google OAuth consent screen.
             </p>
         </div>
